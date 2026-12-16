@@ -1,0 +1,1561 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Supermarket Sultan Bin Saif | Coldstore &amp; Market in Seeb (Since 2003)</title>
+
+  <!-- Google Fonts: Inter & Noto Sans Arabic -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            arabic: ['"Noto Sans Arabic"', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            cream: {
+              50: '#FAF7F2',
+              100: '#F3EEE4',
+              200: '#E6DDD0',
+            },
+            pine: {
+              600: '#247449',
+              700: '#1B5E3A',
+              800: '#14472B',
+            },
+            amberwarm: {
+              400: '#F59E0B',
+              500: '#D97706',
+              600: '#B45309',
+            },
+            slateink: {
+              700: '#334155',
+              800: '#1E293B',
+              900: '#0F172A',
+            }
+          },
+          boxShadow: {
+            soft: '0 10px 30px -10px rgba(15, 23, 42, 0.08)',
+            card: '0 6px 22px -6px rgba(27, 94, 58, 0.10)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #FAF7F2;
+      color: #0F172A;
+      overflow-x: hidden;
+    }
+    html[dir="rtl"] body {
+      font-family: '"Noto Sans Arabic"', 'Inter', system-ui, sans-serif;
+    }
+    .arabic-text {
+      font-family: '"Noto Sans Arabic"', 'Inter', sans-serif;
+    }
+
+    /* Top scroll progress bar */
+    #scrollProgressBar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      z-index: 70;
+      background: linear-gradient(90deg, #1B5E3A 0%, #247449 55%, #D97706 100%);
+      box-shadow: 0 0 12px rgba(27, 94, 58, 0.35);
+      transition: width 80ms linear;
+      pointer-events: none;
+    }
+
+    /* Subtle warm dot-grid texture */
+    .bg-market-pattern {
+      background-color: #FAF7F2;
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(27, 94, 58, 0.09) 0%, transparent 44%),
+        radial-gradient(circle at 88% 12%, rgba(217, 119, 6, 0.09) 0%, transparent 40%),
+        radial-gradient(#D8CFC2 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 24px 24px;
+    }
+
+    /* Ambient floating background orbs */
+    @keyframes ambientFloatSlow {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(14px, -18px, 0) scale(1.05); }
+    }
+    @keyframes ambientFloatReverse {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(-16px, 14px, 0) scale(1.04); }
+    }
+    @keyframes livePulseRing {
+      0% { transform: scale(0.95); opacity: 0.75; }
+      70% { transform: scale(1.9); opacity: 0; }
+      100% { transform: scale(1.9); opacity: 0; }
+    }
+    @keyframes heroStaggerIn {
+      0% { opacity: 0; transform: translate3d(0, 22px, 0); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    @keyframes catalogCardEnter {
+      0% { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.985); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+
+    .ambient-orb-pine {
+      animation: ambientFloatSlow 9s ease-in-out infinite;
+      will-change: transform;
+    }
+    .ambient-orb-amber {
+      animation: ambientFloatReverse 11s ease-in-out infinite;
+      will-change: transform;
+    }
+    .pulse-dot {
+      position: relative;
+    }
+    .pulse-dot::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background-color: #247449;
+      animation: livePulseRing 2.2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+    }
+
+    .hero-stagger {
+      opacity: 0;
+      animation: heroStaggerIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .hero-delay-1 { animation-delay: 80ms; }
+    .hero-delay-2 { animation-delay: 170ms; }
+    .hero-delay-3 { animation-delay: 260ms; }
+    .hero-delay-4 { animation-delay: 350ms; }
+
+    /* Scroll reveal */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translate3d(0, 24px, 0);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    /* Interactive 3D tilt & sheen */
+    .tilt-card {
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 250ms ease, border-color 250ms ease;
+      will-change: transform;
+    }
+    .tilt-card .card-sheen {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 240ms ease;
+      background: radial-gradient(
+        420px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(245, 158, 11, 0.14),
+        rgba(36, 116, 73, 0.08) 45%,
+        transparent 75%
+      );
+      z-index: 2;
+    }
+    .tilt-card:hover .card-sheen {
+      opacity: 1;
+    }
+
+    .catalog-item-enter {
+      animation: catalogCardEnter 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    button:active,
+    a[href]:active {
+      transform: scale(0.985);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .ambient-orb-pine,
+      .ambient-orb-amber,
+      .pulse-dot::after,
+      .hero-stagger,
+      .catalog-item-enter {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .reveal-on-scroll {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+      .tilt-card,
+      .tilt-card .card-sheen {
+        transition: none !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-cream-50 text-slateink-900 antialiased selection:bg-pine-700 selection:text-white">
+  <!-- Scroll Progress Bar -->
+  <div id="scrollProgressBar" aria-hidden="true"></div>
+
+  <!-- Top Neighborhood Info Strip -->
+  <div class="bg-pine-800 text-cream-50 text-xs sm:text-sm py-2 px-4">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="pulse-dot inline-block w-2 h-2 rounded-full bg-amberwarm-400"></span>
+        <span data-i18n="topBadge" class="font-medium tracking-wide">Serving Seeb Since 2003 • Coldstore &amp; Daily Essentials</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <a
+          href="mailto:coldstore9220@gmail.com"
+          class="hidden md:inline-flex items-center gap-1.5 text-cream-100 hover:text-amberwarm-400 transition-colors"
+        >
+          <svg class="w-3.5 h-3.5 text-amberwarm-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+          </svg>
+          <span class="font-mono text-xs">coldstore9220@gmail.com</span>
+        </a>
+        <span class="hidden md:inline text-cream-200/40">|</span>
+        <a
+          href="https://www.google.com/maps/search/?api=1&query=Super+market+Sultan+bin+saif,+M666%2BQFC,+2462+Way,+Seeb"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 text-cream-100 hover:text-amberwarm-400 transition-colors underline decoration-amberwarm-400/60 underline-offset-4"
+        >
+          <svg class="w-3.5 h-3.5 text-amberwarm-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+          </svg>
+          <span class="font-mono text-xs sm:text-sm">M666+QFC, 2462 Way, Seeb</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Header & Navigation -->
+  <header class="sticky top-0 z-50 bg-cream-50/90 backdrop-blur-md border-b border-cream-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
+      <!-- Brand Logo & Name -->
+      <a href="#top" class="flex items-center gap-3 group min-w-0">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-pine-700 to-pine-800 text-white flex items-center justify-center shadow-card group-hover:scale-105 transition-transform shrink-0">
+          <svg class="w-6 h-6 text-amberwarm-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 21v-7.5a.75.75 0 01.75-.75h3a.75.75 0 01.75.75V21m-4.5 0H2.36m11.14 0H18m0 0h3.64m-1.39 0V9.349m-16.5 11.65V9.35m0 0a3.001 3.001 0 003.75-.615A2.993 2.993 0 009.75 9.75c.896 0 1.7-.393 2.25-1.016a2.993 2.993 0 002.25 1.016c.896 0 1.7-.393 2.25-1.016a3.001 3.001 0 003.75.614m-16.5 0a3.004 3.004 0 01-.621-4.72L4.318 3.44A1.5 1.5 0 015.378 3h13.243a1.5 1.5 0 011.06.44l1.19 1.189a3 3 0 01-.621 4.72m-13.5 8.65h3.75a.75.75 0 00.75-.75V13.5a.75.75 0 00-.75-.75H6.75a.75.75 0 00-.75.75v3.75c0 .415.336.75.75.75z" />
+          </svg>
+        </div>
+        <div class="truncate">
+          <p data-i18n="brandTitle" class="font-bold text-base sm:text-lg text-slateink-900 leading-tight truncate">Supermarket Sultan Bin Saif</p>
+          <p data-i18n="brandSubtitle" class="text-xs text-pine-700 font-medium truncate">Coldstore &amp; Grocery • Est. 2003</p>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slateink-700">
+        <a href="#departments" data-i18n="navDepartments" class="hover:text-pine-700 transition-colors">Departments</a>
+        <a href="#catalog" data-i18n="navCatalog" class="hover:text-pine-700 transition-colors">Product Catalog</a>
+        <a href="#heritage" data-i18n="navHeritage" class="hover:text-pine-700 transition-colors">Since 2003</a>
+        <a href="#reviews" data-i18n="navReviews" class="hover:text-pine-700 transition-colors">Customer Reviews</a>
+        <a href="#location" data-i18n="navLocation" class="hover:text-pine-700 transition-colors">Location</a>
+      </nav>
+
+      <!-- Language Switcher + Directions CTA + Mobile Menu Button -->
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <!-- English / Arabic Pill Switcher -->
+        <div role="group" aria-label="Language switcher" class="inline-flex items-center p-1 rounded-xl bg-cream-100 border border-cream-200 shadow-inner">
+          <button
+            type="button"
+            id="langBtnEn"
+            onclick="setLanguage('en')"
+            class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all bg-pine-700 text-white shadow-sm"
+          >
+            EN
+          </button>
+          <button
+            type="button"
+            id="langBtnAr"
+            onclick="setLanguage('ar')"
+            class="arabic-text px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all text-slateink-700 hover:text-pine-700"
+          >
+            العربية
+          </button>
+        </div>
+
+        <!-- Direct Map Button -->
+        <a
+          href="https://www.google.com/maps/search/?api=1&query=Super+market+Sultan+bin+saif,+M666%2BQFC,+2462+Way,+Seeb"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-pine-700 hover:bg-pine-800 text-white text-sm font-semibold shadow-card transition-all"
+        >
+          <svg class="w-4 h-4 text-amberwarm-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 6.75V15m6-6v8.25m.503 3.498l4.875-2.437c.381-.19.622-.58.622-1.006V4.82c0-.836-.88-1.38-1.628-1.006l-3.869 1.934c-.317.159-.69.159-1.006 0L9.503 3.252a1.125 1.125 0 00-1.006 0L3.622 5.689C3.24 5.88 3 6.27 3 6.695V19.18c0 .836.88 1.38 1.628 1.006l3.869-1.934c.317-.159.69-.159 1.006 0l4.994 2.497c.317.158.69.158 1.006 0z" />
+          </svg>
+          <span data-i18n="navMapBtn">Open in Maps</span>
+        </a>
+
+        <!-- Mobile Menu Button -->
+        <button
+          type="button"
+          id="mobileMenuBtn"
+          aria-label="Toggle menu"
+          class="lg:hidden p-2.5 rounded-xl bg-white border border-cream-200 text-slateink-800 hover:bg-cream-100 transition-colors"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenuDrawer" class="hidden lg:hidden bg-white border-t border-cream-200 px-4 py-4 space-y-2 shadow-soft">
+      <a href="#departments" data-i18n="navDepartments" class="mobile-nav-link block px-3 py-2.5 rounded-xl font-medium text-slateink-800 hover:bg-cream-100">Departments</a>
+      <a href="#catalog" data-i18n="navCatalog" class="mobile-nav-link block px-3 py-2.5 rounded-xl font-medium text-slateink-800 hover:bg-cream-100">Product Catalog</a>
+      <a href="#heritage" data-i18n="navHeritage" class="mobile-nav-link block px-3 py-2.5 rounded-xl font-medium text-slateink-800 hover:bg-cream-100">Since 2003</a>
+      <a href="#reviews" data-i18n="navReviews" class="mobile-nav-link block px-3 py-2.5 rounded-xl font-medium text-slateink-800 hover:bg-cream-100">Customer Reviews</a>
+      <a href="#location" data-i18n="navLocation" class="mobile-nav-link block px-3 py-2.5 rounded-xl font-medium text-slateink-800 hover:bg-cream-100">Location</a>
+      <a
+        href="https://www.google.com/maps/search/?api=1&query=Super+market+Sultan+bin+saif,+M666%2BQFC,+2462+Way,+Seeb"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="mt-2 flex items-center justify-center gap-2 w-full px-4 py-3 rounded-xl bg-pine-700 text-white font-semibold"
+      >
+        <span data-i18n="navMapBtn">Open in Maps</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden bg-market-pattern border-b border-cream-200/80 py-14 sm:py-20 lg:py-24">
+      <!-- Ambient Orbs -->
+      <div class="ambient-orb-pine pointer-events-none absolute -top-24 -left-24 w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-pine-600/10 blur-3xl"></div>
+      <div class="ambient-orb-amber pointer-events-none absolute -bottom-24 -right-24 w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-amberwarm-400/15 blur-3xl"></div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Left Content -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="hero-stagger hero-delay-1 inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-cream-200 shadow-sm text-xs sm:text-sm font-semibold text-pine-700">
+            <span class="px-2 py-0.5 rounded-full bg-amberwarm-400/20 text-amberwarm-600 font-bold" data-i18n="heroYearTag">EST. 2003</span>
+            <span data-i18n="heroBadgeText">2462 Way, Seeb • Trusted Neighborhood Coldstore</span>
+          </div>
+
+          <h1 data-i18n="heroTitle" class="hero-stagger hero-delay-2 text-3xl sm:text-5xl lg:text-[3.25rem] font-extrabold text-slateink-900 tracking-tight leading-[1.14]">
+            Everything Your Home Needs, Fresh &amp; Ready Every Day.
+          </h1>
+
+          <p data-i18n="heroDesc" class="hero-stagger hero-delay-3 text-base sm:text-lg text-slateink-700 max-w-2xl leading-relaxed">
+            For over two decades in Seeb, <strong class="text-slateink-900 font-semibold">Supermarket Sultan Bin Saif</strong> has been the go-to coldstore where almost every daily grocery, chilled drink, snack, dairy item, and household essential is always within reach.
+          </p>
+
+          <!-- Hero Action Buttons -->
+          <div class="hero-stagger hero-delay-4 flex flex-wrap items-center gap-3.5 pt-1">
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=Super+market+Sultan+bin+saif,+M666%2BQFC,+2462+Way,+Seeb"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl bg-pine-700 hover:bg-pine-800 text-white font-semibold shadow-card transition-all"
+            >
+              <svg class="w-5 h-5 text-amberwarm-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+              </svg>
+              <span data-i18n="heroPrimaryBtn">Super market Sultan bin saif, M666+QFC, 2462 Way, Seeb</span>
+            </a>
+
+            <a
+              href="#catalog"
+              class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-white hover:bg-cream-100 text-slateink-900 font-semibold border border-cream-200 shadow-sm transition-all"
+            >
+              <span data-i18n="heroSecondaryBtn">Browse &amp; Add Items</span>
+              <svg class="w-4 h-4 text-pine-700 rtl:rotate-180" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+              </svg>
+            </a>
+          </div>
+
+          <!-- Key Trust Metrics -->
+          <div class="hero-stagger hero-delay-4 grid grid-cols-3 gap-3 sm:gap-5 pt-4 max-w-xl">
+            <div class="bg-white/90 backdrop-blur-sm rounded-2xl p-3.5 sm:p-4 border border-cream-200 shadow-sm">
+              <p class="text-xl sm:text-2xl font-extrabold text-pine-700 count-up" data-target="2003" data-suffix="">2003</p>
+              <p data-i18n="statYearLabel" class="text-xs sm:text-sm text-slateink-700 font-medium mt-0.5">Opened in Seeb</p>
+            </div>
+            <div class="bg-white/90 backdrop-blur-sm rounded-2xl p-3.5 sm:p-4 border border-cream-200 shadow-sm">
+              <p class="text-xl sm:text-2xl font-extrabold text-amberwarm-600 count-up" data-target="23" data-suffix="+">23+</p>
+              <p data-i18n="statYearsLabel" class="text-xs sm:text-sm text-slateink-700 font-medium mt-0.5">Years of Service</p>
+            </div>
+            <div class="bg-white/90 backdrop-blur-sm rounded-2xl p-3.5 sm:p-4 border border-cream-200 shadow-sm">
+              <p class="text-xl sm:text-2xl font-extrabold text-pine-700">5.0 ★</p>
+              <p data-i18n="statRatingLabel" class="text-xs sm:text-sm text-slateink-700 font-medium mt-0.5">Local Guide Rated</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Visual Showcase Card -->
+        <div class="lg:col-span-5">
+          <div class="tilt-card bg-white rounded-3xl p-6 sm:p-8 border border-cream-200 shadow-soft relative overflow-hidden">
+            <div class="card-sheen"></div>
+            <div class="relative z-10 space-y-5">
+              <div class="flex items-center justify-between">
+                <span data-i18n="cardTopPill" class="px-3 py-1 rounded-full bg-pine-700/10 text-pine-700 text-xs font-bold uppercase tracking-wider">Coldstore &amp; Grocery</span>
+                <span class="inline-flex items-center gap-1 text-xs font-bold text-amberwarm-600 bg-amberwarm-400/15 px-3 py-1 rounded-full">
+                  ★ 5.0 Google Reviews
+                </span>
+              </div>
+
+              <!-- Storefront Illustration Card -->
+              <div class="rounded-2xl bg-gradient-to-br from-pine-800 via-pine-700 to-pine-600 p-6 text-white relative overflow-hidden">
+                <div class="absolute -right-8 -bottom-8 w-36 h-36 rounded-full bg-amberwarm-400/20 blur-xl"></div>
+                <p class="text-xs uppercase tracking-widest text-amberwarm-400 font-bold" data-i18n="storeCardEst">ESTABLISHED 2003 • SEEB, OMAN</p>
+                <h2 data-i18n="storeCardName" class="text-2xl font-extrabold mt-1.5 leading-snug">Supermarket Sultan Bin Saif</h2>
+                <p class="arabic-text text-amberwarm-400/95 text-base font-semibold mt-1">سوبر ماركت سلطان بن سيف</p>
+                <div class="mt-5 pt-4 border-t border-white/15 flex items-center justify-between text-xs text-cream-100">
+                  <span data-i18n="storeCardAvailability">All Daily Items Available</span>
+                  <span class="font-mono bg-white/15 px-2.5 py-1 rounded-lg">M666+QFC</span>
+                </div>
+              </div>
+
+              <!-- Quick Highlights List -->
+              <ul class="space-y-3 text-sm text-slateink-700">
+                <li class="flex items-center gap-3">
+                  <span class="w-7 h-7 rounded-xl bg-pine-700/10 text-pine-700 flex items-center justify-center font-bold shrink-0">✓</span>
+                  <span data-i18n="highlight1">Ice-cold beverages, juices, laban &amp; fresh dairy</span>
+                </li>
+                <li class="flex items-center gap-3">
+                  <span class="w-7 h-7 rounded-xl bg-amberwarm-400/15 text-amberwarm-600 flex items-center justify-center font-bold shrink-0">✓</span>
+                  <span data-i18n="highlight2">Full pantry staples, rice, spices, canned goods &amp; bakery</span>
+                </li>
+                <li class="flex items-center gap-3">
+                  <span class="w-7 h-7 rounded-xl bg-pine-700/10 text-pine-700 flex items-center justify-center font-bold shrink-0">✓</span>
+                  <span data-i18n="highlight3">Household supplies, personal care &amp; quick phone top-ups</span>
+                </li>
+              </ul>
+
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=Super+market+Sultan+bin+saif,+M666%2BQFC,+2462+Way,+Seeb"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-cream-100 hover:bg-amberwarm-400/20 text-pine-800 font-bold text-sm border border-cream-200 transition-colors"
+              >
+                <span data-i18n="cardDirectionBtn">Get Directions on Google Maps</span>
+                <svg class="w-4 h-4 rtl:rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 8.25L21 12m0 0l-3.75 3.75M21 12H3" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Departments Section -->
+    <section id="departments" class="py-16 sm:py-20 bg-white border-b border-cream-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal-on-scroll max-w-2xl mb-12">
+          <span data-i18n="deptKicker" class="text-xs font-bold uppercase tracking-widest text-amberwarm-600">Everything Within Reach</span>
+          <h2 data-i18n="deptHeading" class="text-2xl sm:text-4xl font-extrabold text-slateink-900 mt-2">
+            Four Stocked Aisles Under One Roof
+          </h2>
+          <p data-i18n="deptSub" class="text-slateink-700 mt-3 text-base">
+            From morning bread and chilled laban to evening snacks and household essentials, our shelves are kept stocked all day.
+          </p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Dept 1 -->
+          <div class="reveal-on-scroll tilt-card rounded-3xl bg-cream-50 p-6 border border-cream-200 shadow-card">
+            <div class="card-sheen"></div>
+            <div class="relative z-10">
+              <div class="w-12 h-12 rounded-2xl bg-pine-700 text-white flex items-center justify-center text-2xl mb-4 shadow-sm">
+                🧊
+              </div>
+              <h3 data-i18n="dept1Title" class="text-lg font-bold text-slateink-900">Chilled Drinks &amp; Dairy</h3>
+              <p data-i18n="dept1Desc" class="text-sm text-slateink-700 mt-2 leading-relaxed">
+                Cold water, juices, soft drinks, fresh milk, laban, yogurt, cheeses, and ice cream kept at peak chill.
+              </p>
+            </div>
+          </div>
+
+          <!-- Dept 2 -->
+          <div class="reveal-on-scroll tilt-card rounded-3xl bg-cream-50 p-6 border border-cream-200 shadow-card">
+            <div class="card-sheen"></div>
+            <div class="relative z-10">
+              <div class="w-12 h-12 rounded-2xl bg-amberwarm-500 text-white flex items-center justify-center text-2xl mb-4 shadow-sm">
+                🌾
+              </div>
+              <h3 data-i18n="dept2Title" class="text-lg font-bold text-slateink-900">Pantry &amp; Cooking Staples</h3>
+              <p data-i18n="dept2Desc" class="text-sm text-slateink-700 mt-2 leading-relaxed">
+                Basmati rice, flour, cooking oils, spices, tomato paste, pulses, tea, coffee, and canned foods.
+              </p>
+            </div>
+          </div>
+
+          <!-- Dept 3 -->
+          <div class="reveal-on-scroll tilt-card rounded-3xl bg-cream-50 p-6 border border-cream-200 shadow-card">
+            <div class="card-sheen"></div>
+            <div class="relative z-10">
+              <div class="w-12 h-12 rounded-2xl bg-pine-700 text-white flex items-center justify-center text-2xl mb-4 shadow-sm">
+                🥐
+              </div>
+              <h3 data-i18n="dept3Title" class="text-lg font-bold text-slateink-900">Bakery, Snacks &amp; Sweets</h3>
+              <p data-i18n="dept3Desc" class="text-sm text-slateink-700 mt-2 leading-relaxed">
+                Daily Arabic bread, sliced loaves, biscuits, chocolates, chips, nuts, and quick school snacks.
+              </p>
+            </div>
+          </div>
+
+          <!-- Dept 4 -->
+          <div class="reveal-on-scroll tilt-card rounded-3xl bg-cream-50 p-6 border border-cream-200 shadow-card">
+            <div class="card-sheen"></div>
+            <div class="relative z-10">
+              <div class="w-12 h-12 rounded-2xl bg-amberwarm-500 text-white flex items-center justify-center text-2xl mb-4 shadow-sm">
+                🧼
+              </div>
+              <h3 data-i18n="dept4Title" class="text-lg font-bold text-slateink-900">Household &amp; Daily Care</h3>
+              <p data-i18n="dept4Desc" class="text-sm text-slateink-700 mt-2 leading-relaxed">
+                Detergents, tissues, soaps, toothpaste, batteries, and everyday home necessities whenever you run low.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Product Catalog + Add Product Manager -->
+    <section id="catalog" class="py-16 sm:py-20 bg-cream-50 border-b border-cream-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="reveal-on-scroll flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div>
+            <span data-i18n="catKicker" class="text-xs font-bold uppercase tracking-widest text-pine-700">Live Shelf Inventory</span>
+            <h2 data-i18n="catHeading" class="text-2xl sm:text-4xl font-extrabold text-slateink-900 mt-2">
+              Available Products &amp; Custom Stock List
+            </h2>
+            <p data-i18n="catSub" class="text-slateink-700 mt-2 max-w-2xl">
+              Search our stocked items by category or add any product available in your coldstore directly to the catalog below.
+            </p>
+          </div>
+
+          <button
+            type="button"
+            id="toggleAddFormBtn"
+            class="self-start lg:self-auto inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-amberwarm-500 hover:bg-amberwarm-600 text-white font-bold text-sm shadow-card transition-all"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+            </svg>
+            <span data-i18n="toggleAddBtn">Add Available Product</span>
+          </button>
+        </div>
+
+        <!-- Collapsible Add Product Form -->
+        <div id="addProductPanel" class="hidden mb-10 bg-white rounded-3xl p-6 sm:p-7 border border-cream-200 shadow-soft">
+          <div class="flex items-center justify-between gap-4 mb-5">
+            <div>
+              <h3 data-i18n="addFormTitle" class="text-lg font-bold text-slateink-900">Add a Product to the Coldstore Catalog</h3>
+              <p data-i18n="addFormDesc" class="text-xs sm:text-sm text-slateink-700 mt-0.5">Saved automatically in your browser so your full store list stays ready.</p>
+            </div>
+            <button type="button" id="closeAddFormBtn" class="p-2 rounded-xl text-slateink-700 hover:bg-cream-100" aria-label="Close form">
+              ✕
+            </button>
+          </div>
+
+          <form id="addProductForm" class="grid sm:grid-cols-2 lg:grid-cols-12 gap-4">
+            <div class="lg:col-span-4">
+              <label for="prodNameEn" data-i18n="labelNameEn" class="block text-xs font-bold text-slateink-800 mb-1.5">Product Name (English) *</label>
+              <input
+                type="text"
+                id="prodNameEn"
+                required
+                placeholder="e.g., Fresh Omani Laban 1L"
+                class="w-full px-4 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-sm focus:outline-none focus:border-pine-700"
+              />
+            </div>
+
+            <div class="lg:col-span-3">
+              <label for="prodNameAr" data-i18n="labelNameAr" class="block text-xs font-bold text-slateink-800 mb-1.5">Arabic Name (Optional)</label>
+              <input
+                type="text"
+                id="prodNameAr"
+                dir="rtl"
+                placeholder="مثال: لبن طازج ١ لتر"
+                class="arabic-text w-full px-4 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-sm focus:outline-none focus:border-pine-700"
+              />
+            </div>
+
+            <div class="lg:col-span-3">
+              <label for="prodCategory" data-i18n="labelCategory" class="block text-xs font-bold text-slateink-800 mb-1.5">Department</label>
+              <select
+                id="prodCategory"
+                class="w-full px-4 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-sm focus:outline-none focus:border-pine-700"
+              >
+                <option value="cold" data-i18n="catCold">Chilled &amp; Dairy</option>
+                <option value="pantry" data-i18n="catPantry">Pantry &amp; Staples</option>
+                <option value="snacks" data-i18n="catSnacks">Bakery &amp; Snacks</option>
+                <option value="household" data-i18n="catHousehold">Household &amp; Care</option>
+              </select>
+            </div>
+
+            <div class="lg:col-span-2 flex items-end">
+              <button
+                type="submit"
+                data-i18n="submitProductBtn"
+                class="w-full px-5 py-2.5 rounded-xl bg-pine-700 hover:bg-pine-800 text-white font-bold text-sm shadow-sm transition-colors"
+              >
+                Save Item
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Search & Category Filter Controls -->
+        <div class="bg-white rounded-3xl p-4 sm:p-5 border border-cream-200 shadow-sm mb-8 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+          <!-- Category Pills -->
+          <div id="categoryFilters" class="flex flex-wrap items-center gap-2">
+            <button type="button" data-category="all" data-i18n="filterAll" class="cat-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-pine-700 text-white transition-all">
+              All Items
+            </button>
+            <button type="button" data-category="cold" data-i18n="catCold" class="cat-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-cream-100 text-slateink-700 hover:bg-cream-200 transition-all">
+              Chilled &amp; Dairy
+            </button>
+            <button type="button" data-category="pantry" data-i18n="catPantry" class="cat-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-cream-100 text-slateink-700 hover:bg-cream-200 transition-all">
+              Pantry &amp; Staples
+            </button>
+            <button type="button" data-category="snacks" data-i18n="catSnacks" class="cat-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-cream-100 text-slateink-700 hover:bg-cream-200 transition-all">
+              Bakery &amp; Snacks
+            </button>
+            <button type="button" data-category="household" data-i18n="catHousehold" class="cat-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-cream-100 text-slateink-700 hover:bg-cream-200 transition-all">
+              Household &amp; Care
+            </button>
+          </div>
+
+          <!-- Search Box -->
+          <div class="relative w-full md:w-72">
+            <svg class="w-4 h-4 text-slateink-700 absolute top-1/2 -translate-y-1/2 ltr:left-3.5 rtl:right-3.5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+            </svg>
+            <input
+              type="text"
+              id="catalogSearchInput"
+              placeholder="Search items..."
+              class="w-full ltr:pl-10 ltr:pr-4 rtl:pr-10 rtl:pl-4 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-sm focus:outline-none focus:border-pine-700"
+            />
+          </div>
+        </div>
+
+        <!-- Results Counter -->
+        <div class="flex items-center justify-between text-xs sm:text-sm text-slateink-700 mb-5 px-1">
+          <p id="resultsSummary" class="font-medium">Showing 12 stocked items</p>
+          <span data-i18n="stockNote" class="text-pine-700 font-semibold">● Updated Daily in Store</span>
+        </div>
+
+        <!-- Catalog Cards Grid -->
+        <div id="catalogGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+
+        <!-- Empty State -->
+        <div id="emptyCatalogState" class="hidden text-center py-14 bg-white rounded-3xl border border-cream-200">
+          <p data-i18n="emptyTitle" class="text-lg font-bold text-slateink-900">No matching products found</p>
+          <p data-i18n="emptyDesc" class="text-sm text-slateink-700 mt-1">Try another search term or add the product using the button above.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Heritage Since 2003 Section -->
+    <section id="heritage" class="py-16 sm:py-20 bg-white border-b border-cream-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 items-center">
+        <div class="reveal-on-scroll lg:col-span-6 space-y-5">
+          <span data-i18n="herKicker" class="text-xs font-bold uppercase tracking-widest text-amberwarm-600">Our Story Since 2003</span>
+          <h2 data-i18n="herHeading" class="text-2xl sm:text-4xl font-extrabold text-slateink-900 leading-tight">
+            Over 20 Years of Friendly Neighborhood Service on 2462 Way
+          </h2>
+          <p data-i18n="herDesc1" class="text-slateink-700 leading-relaxed">
+            Since opening our doors in 2003, Supermarket Sultan Bin Saif has grown alongside families across Seeb. Neighbors know that whether it is early morning or late evening, almost every item they need is right here on the shelf.
+          </p>
+          <p data-i18n="herDesc2" class="text-slateink-700 leading-relaxed">
+            Our promise is simple: fair everyday prices, well-stocked aisles, ice-cold coolers, and respectful, fast service for every customer who walks in.
+          </p>
+        </div>
+
+        <div class="reveal-on-scroll lg:col-span-6 grid sm:grid-cols-2 gap-5">
+          <div class="rounded-3xl bg-cream-50 p-6 border border-cream-200">
+            <span class="inline-flex w-10 h-10 rounded-2xl bg-pine-700 text-white items-center justify-center font-extrabold mb-3">01</span>
+            <h3 data-i18n="pillar1Title" class="font-bold text-slateink-900 text-lg">Almost Every Item Available</h3>
+            <p data-i18n="pillar1Desc" class="text-sm text-slateink-700 mt-2">Carefully stocked shelves covering groceries, cold drinks, snacks, and household basics.</p>
+          </div>
+          <div class="rounded-3xl bg-cream-50 p-6 border border-cream-200">
+            <span class="inline-flex w-10 h-10 rounded-2xl bg-amberwarm-500 text-white items-center justify-center font-extrabold mb-3">02</span>
+            <h3 data-i18n="pillar2Title" class="font-bold text-slateink-900 text-lg">Trusted Since 2003</h3>
+            <p data-i18n="pillar2Desc" class="text-sm text-slateink-700 mt-2">More than two decades serving generations of Seeb residents with consistency and care.</p>
+          </div>
+          <div class="rounded-3xl bg-cream-50 p-6 border border-cream-200">
+            <span class="inline-flex w-10 h-10 rounded-2xl bg-amberwarm-500 text-white items-center justify-center font-extrabold mb-3">03</span>
+            <h3 data-i18n="pillar3Title" class="font-bold text-slateink-900 text-lg">Fast, Friendly Checkout</h3>
+            <p data-i18n="pillar3Desc" class="text-sm text-slateink-700 mt-2">Quick stop-and-shop convenience right on 2462 Way with easy roadside access.</p>
+          </div>
+          <div class="rounded-3xl bg-cream-50 p-6 border border-cream-200">
+            <span class="inline-flex w-10 h-10 rounded-2xl bg-pine-700 text-white items-center justify-center font-extrabold mb-3">04</span>
+            <h3 data-i18n="pillar4Title" class="font-bold text-slateink-900 text-lg">5-Star Community Love</h3>
+            <p data-i18n="pillar4Desc" class="text-sm text-slateink-700 mt-2">Praised by Local Guides and regular neighbors for great service and availability.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Customer Reviews Section -->
+    <section id="reviews" class="py-16 sm:py-20 bg-cream-50 border-b border-cream-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal-on-scroll flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+          <div>
+            <span data-i18n="revKicker" class="text-xs font-bold uppercase tracking-widest text-pine-700">Verified Neighborhood Feedback</span>
+            <h2 data-i18n="revHeading" class="text-2xl sm:text-4xl font-extrabold text-slateink-900 mt-2">
+              Loved by Our Seeb Customers
+            </h2>
+          </div>
+          <div class="inline-flex items-center gap-2.5 bg-white px-4 py-2.5 rounded-2xl border border-cream-200 shadow-sm">
+            <span class="text-amberwarm-500 text-lg">★★★★★</span>
+            <span data-i18n="revScoreBadge" class="text-sm font-bold text-slateink-900">5.0 Rating on Google</span>
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Review 1 -->
+          <article class="reveal-on-scroll tilt-card bg-white rounded-3xl p-6 border border-cream-200 shadow-card">
+            <div class="card-sheen"></div>
+            <div class="relative z-10">
+              <div class="flex items-center justify-between mb-3">
+                <div>
+                  <h3 class="arabic-text font-bold text-slateink-900">سعيد ابو نواف</h3>
+                  <p class="text-xs text-slateink-700">Local Guide • 91 reviews</p>
+                </div>
+                <span class="text-amberwarm-500 text-sm font-bold">★★★★★</span>
+              </div>
+              <p class="arabic-text text-slateink-800 text-base leading-relaxed">
+                "خدمة ولا اروع وجميع الأغراض والمواد الغذائية في متناول اليد"
+              </p>
+              <p class="text-xs text-slateink-700 mt-2 italic">“Wonderful service and all groceries and food items right within reach.”</p>
+            </div>
+          </article>
+
+          <!-- Review 2 -->
+          <article class="reveal-on-scroll tilt-card bg-white rounded-3xl p-6 border border-cream-200 shadow-card">
+            <div class="card-sheen"></div>
+            <div class="relative z-10">
+              <div class="flex items-center justify-between mb-3">
+                <div>
+                  <h3 class="font-bold text-slateink-900">MUHAMMAD SHAYAL</h3>
+                  <p class="text-xs text-slateink-700">9 reviews • Google</p>
+                </div>
+                <span class="text-amberwarm-500 text-sm font-bold">★★★★★</span>
+              </div>
+              <p class="text-slateink-800 text-base leading-relaxed">
+                “wow very good service!!!”
+              </p>
+              <p class="text-xs text-pine-700 font-medium mt-3">Verified 5-Star Customer</p>
+            </div>
+          </article>
+
+          <!-- Review 3 -->
+          <article class="reveal-on-scroll tilt-card bg-white rounded-3xl p-6 border border-cream-200 shadow-card">
+            <div class="card-sheen"></div>
+            <div class="relative z-10">
+              <div class="flex items-center justify-between mb-3">
+                <div>
+                  <h3 class="arabic-text font-bold text-slateink-900">حمد الكلباني</h3>
+                  <p class="text-xs text-slateink-700">Google Review</p>
+                </div>
+                <span class="text-amberwarm-500 text-sm font-bold">★★★★★</span>
+              </div>
+              <p class="arabic-text text-slateink-800 text-base leading-relaxed">
+                "احسن دكان بالمنطقة"
+              </p>
+              <p class="text-xs text-slateink-700 mt-2 italic">“Best neighborhood shop.”</p>
+            </div>
+          </article>
+
+          <!-- Review 4 -->
+          <article class="reveal-on-scroll tilt-card bg-white rounded-3xl p-6 border border-cream-200 shadow-card">
+            <div class="card-sheen"></div>
+            <div class="relative z-10">
+              <div class="flex items-center justify-between mb-3">
+                <div>
+                  <h3 class="font-bold text-slateink-900">Riyal Mahamud</h3>
+                  <p class="text-xs text-slateink-700">Local Guide • 78 reviews</p>
+                </div>
+                <span class="text-amberwarm-500 text-sm font-bold">★★★★★</span>
+              </div>
+              <p class="text-slateink-800 text-base leading-relaxed">
+                “Good”
+              </p>
+              <p class="text-xs text-pine-700 font-medium mt-3">Verified Local Guide</p>
+            </div>
+          </article>
+
+          <!-- Review 5 -->
+          <article class="reveal-on-scroll tilt-card bg-white rounded-3xl p-6 border border-cream-200 shadow-card">
+            <div class="card-sheen"></div>
+            <div class="relative z-10">
+              <div class="flex items-center justify-between mb-3">
+                <div>
+                  <h3 class="arabic-text font-bold text-slateink-900">ملك الذهب</h3>
+                  <p class="text-xs text-slateink-700">Local Guide • 26 reviews</p>
+                </div>
+                <span class="text-amberwarm-500 text-sm font-bold">★★★★★</span>
+              </div>
+              <p class="arabic-text text-slateink-800 text-base leading-relaxed">
+                "جميل"
+              </p>
+              <p class="text-xs text-slateink-700 mt-2 italic">“Great / Lovely.”</p>
+            </div>
+          </article>
+
+          <!-- Review 6 -->
+          <article class="reveal-on-scroll tilt-card bg-white rounded-3xl p-6 border border-cream-200 shadow-card">
+            <div class="card-sheen"></div>
+            <div class="relative z-10">
+              <div class="flex items-center justify-between mb-3">
+                <div>
+                  <h3 class="font-bold text-slateink-900">Shafi Muhammed</h3>
+                  <p class="text-xs text-slateink-700">Google Review</p>
+                </div>
+                <span class="text-amberwarm-500 text-sm font-bold">★★★★★</span>
+              </div>
+              <p class="text-slateink-800 text-base leading-relaxed">
+                “Very good service”
+              </p>
+              <p class="text-xs text-pine-700 font-medium mt-3">Verified 5-Star Customer</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Location & Direct Google Maps Section -->
+    <section id="location" class="py-16 sm:py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal-on-scroll rounded-3xl bg-gradient-to-br from-pine-800 via-pine-700 to-pine-800 text-white p-7 sm:p-10 lg:p-12 shadow-soft relative overflow-hidden">
+          <div class="absolute -right-16 -top-16 w-64 h-64 rounded-full bg-amberwarm-400/15 blur-2xl pointer-events-none"></div>
+
+          <div class="relative z-10 grid lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7 space-y-4">
+              <span data-i18n="locKicker" class="inline-block px-3 py-1 rounded-full bg-white/15 text-amberwarm-400 text-xs font-bold uppercase tracking-wider">
+                Visit Us in Seeb
+              </span>
+              <h2 data-i18n="locHeading" class="text-2xl sm:text-4xl font-extrabold leading-tight">
+                Supermarket Sultan Bin Saif
+              </h2>
+              <p data-i18n="locSub" class="text-cream-100 text-base max-w-xl">
+                Conveniently located on 2462 Way in Seeb. Tap the address or button below to open turn-by-turn directions in Google Maps.
+              </p>
+
+              <!-- Exact Address Box -->
+              <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-4 sm:p-5 space-y-3 max-w-xl">
+                <div class="flex items-start gap-3">
+                  <svg class="w-5 h-5 text-amberwarm-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+                  </svg>
+                  <div>
+                    <p data-i18n="locAddressLabel" class="text-xs uppercase tracking-wider text-cream-200 font-semibold">Exact Google Maps Address</p>
+                    <a
+                      href="https://www.google.com/maps/search/?api=1&query=Super+market+Sultan+bin+saif,+M666%2BQFC,+2462+Way,+Seeb"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="font-bold text-white hover:text-amberwarm-400 underline decoration-amberwarm-400/70 underline-offset-4 transition-colors text-sm sm:text-base"
+                    >
+                      Super market Sultan bin saif, M666+QFC, 2462 Way, Seeb
+                    </a>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-3 pt-1 border-t border-white/15">
+                  <svg class="w-5 h-5 text-amberwarm-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+                  </svg>
+                  <div>
+                    <p data-i18n="locEmailLabel" class="text-xs uppercase tracking-wider text-cream-200 font-semibold">Store Email</p>
+                    <a
+                      href="mailto:coldstore9220@gmail.com"
+                      class="font-bold text-white hover:text-amberwarm-400 underline decoration-amberwarm-400/70 underline-offset-4 transition-colors text-sm sm:text-base"
+                    >
+                      coldstore9220@gmail.com
+                    </a>
+                  </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-3 pt-1">
+                  <a
+                    href="https://www.google.com/maps/search/?api=1&query=Super+market+Sultan+bin+saif,+M666%2BQFC,+2462+Way,+Seeb"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-amberwarm-500 hover:bg-amberwarm-600 text-white font-bold text-sm shadow-sm transition-colors"
+                  >
+                    <span data-i18n="locOpenMapsBtn">Open Google Maps</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+                    </svg>
+                  </a>
+
+                  <button
+                    type="button"
+                    id="copyAddressBtn"
+                    class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-sm transition-colors"
+                  >
+                    <span data-i18n="locCopyBtn">Copy Address</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Store Hours & Plus Code Card -->
+            <div class="lg:col-span-5">
+              <div class="bg-cream-50 text-slateink-900 rounded-2xl p-6 border border-cream-200 shadow-card space-y-4">
+                <div class="flex items-center justify-between border-b border-cream-200 pb-3">
+                  <span data-i18n="hoursTitle" class="font-bold text-base">Daily Store Hours</span>
+                  <span data-i18n="hoursOpenBadge" class="px-2.5 py-1 rounded-full bg-pine-700/10 text-pine-700 text-xs font-bold">Open Daily</span>
+                </div>
+                <div class="space-y-2.5 text-sm">
+                  <div class="flex items-center justify-between">
+                    <span data-i18n="hoursDaysLabel" class="text-slateink-700">Every Day (All Week)</span>
+                    <span data-i18n="hoursSameDaily" class="font-semibold text-pine-700">Same Hours Daily</span>
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <span data-i18n="hoursMorningLabel" class="text-slateink-700">Morning Shift</span>
+                    <span data-i18n="hoursMorningTime" class="font-bold">8:00 AM – 3:00 PM</span>
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <span data-i18n="hoursEveningLabel" class="text-slateink-700">Evening Shift</span>
+                    <span data-i18n="hoursEveningTime" class="font-bold">3:00 PM – 12:30 AM</span>
+                  </div>
+                  <div class="flex items-center justify-between pt-2 border-t border-cream-200">
+                    <span data-i18n="plusCodeLabel" class="text-slateink-700">Google Plus Code</span>
+                    <span class="font-mono font-bold text-pine-700">M666+QFC, Seeb</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-cream-100 border-t border-cream-200 py-10 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slateink-700">
+      <div class="text-center sm:text-start">
+        <p data-i18n="footerBrand" class="font-bold text-slateink-900">Supermarket Sultan Bin Saif • Coldstore (Est. 2003)</p>
+        <div class="mt-1 flex flex-wrap items-center justify-center sm:justify-start gap-x-3 gap-y-1">
+          <a
+            href="https://www.google.com/maps/search/?api=1&query=Super+market+Sultan+bin+saif,+M666%2BQFC,+2462+Way,+Seeb"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-pine-700 hover:text-pine-800 underline underline-offset-4 font-medium"
+          >
+            Super market Sultan bin saif, M666+QFC, 2462 Way, Seeb
+          </a>
+          <span class="text-slateink-700/40">•</span>
+          <a
+            href="mailto:coldstore9220@gmail.com"
+            class="text-pine-700 hover:text-pine-800 underline underline-offset-4 font-medium"
+          >
+            coldstore9220@gmail.com
+          </a>
+        </div>
+      </div>
+      <p data-i18n="footerNote" class="text-xs text-slateink-700">
+        Serving the Seeb community with daily essentials since 2003.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Toast Notification Banner -->
+  <div
+    id="toastBanner"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-3 rounded-2xl bg-slateink-900 text-white text-sm font-semibold shadow-soft"
+  ></div>
+
+  <script>
+    // Respect reduced motion preference
+    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Bilingual UI Dictionary (English & Standard Arabic)
+    const I18N = {
+      en: {
+        topBadge: 'Serving Seeb Since 2003 • Coldstore & Daily Essentials',
+        brandTitle: 'Supermarket Sultan Bin Saif',
+        brandSubtitle: 'Coldstore & Grocery • Est. 2003',
+        navDepartments: 'Departments',
+        navCatalog: 'Product Catalog',
+        navHeritage: 'Since 2003',
+        navReviews: 'Customer Reviews',
+        navLocation: 'Location',
+        navMapBtn: 'Open in Maps',
+        heroYearTag: 'EST. 2003',
+        heroBadgeText: '2462 Way, Seeb • Trusted Neighborhood Coldstore',
+        heroTitle: 'Everything Your Home Needs, Fresh & Ready Every Day.',
+        heroDesc: 'For over two decades in Seeb, Supermarket Sultan Bin Saif has been the go-to coldstore where almost every daily grocery, chilled drink, snack, dairy item, and household essential is always within reach.',
+        heroPrimaryBtn: 'Super market Sultan bin saif, M666+QFC, 2462 Way, Seeb',
+        heroSecondaryBtn: 'Browse & Add Items',
+        statYearLabel: 'Opened in Seeb',
+        statYearsLabel: 'Years of Service',
+        statRatingLabel: 'Local Guide Rated',
+        cardTopPill: 'Coldstore & Grocery',
+        storeCardEst: 'ESTABLISHED 2003 • SEEB, OMAN',
+        storeCardName: 'Supermarket Sultan Bin Saif',
+        storeCardAvailability: 'All Daily Items Available',
+        highlight1: 'Ice-cold beverages, juices, laban & fresh dairy',
+        highlight2: 'Full pantry staples, rice, spices, canned goods & bakery',
+        highlight3: 'Household supplies, personal care & quick phone top-ups',
+        cardDirectionBtn: 'Get Directions on Google Maps',
+        deptKicker: 'Everything Within Reach',
+        deptHeading: 'Four Stocked Aisles Under One Roof',
+        deptSub: 'From morning bread and chilled laban to evening snacks and household essentials, our shelves are kept stocked all day.',
+        dept1Title: 'Chilled Drinks & Dairy',
+        dept1Desc: 'Cold water, juices, soft drinks, fresh milk, laban, yogurt, cheeses, and ice cream kept at peak chill.',
+        dept2Title: 'Pantry & Cooking Staples',
+        dept2Desc: 'Basmati rice, flour, cooking oils, spices, tomato paste, pulses, tea, coffee, and canned foods.',
+        dept3Title: 'Bakery, Snacks & Sweets',
+        dept3Desc: 'Daily Arabic bread, sliced loaves, biscuits, chocolates, chips, nuts, and quick school snacks.',
+        dept4Title: 'Household & Daily Care',
+        dept4Desc: 'Detergents, tissues, soaps, toothpaste, batteries, and everyday home necessities whenever you run low.',
+        catKicker: 'Live Shelf Inventory',
+        catHeading: 'Available Products & Custom Stock List',
+        catSub: 'Search our stocked items by category or add any product available in your coldstore directly to the catalog below.',
+        toggleAddBtn: 'Add Available Product',
+        addFormTitle: 'Add a Product to the Coldstore Catalog',
+        addFormDesc: 'Saved automatically in your browser so your full store list stays ready.',
+        labelNameEn: 'Product Name (English) *',
+        labelNameAr: 'Arabic Name (Optional)',
+        labelCategory: 'Department',
+        submitProductBtn: 'Save Item',
+        filterAll: 'All Items',
+        catCold: 'Chilled & Dairy',
+        catPantry: 'Pantry & Staples',
+        catSnacks: 'Bakery & Snacks',
+        catHousehold: 'Household & Care',
+        stockNote: '● Updated Daily in Store',
+        emptyTitle: 'No matching products found',
+        emptyDesc: 'Try another search term or add the product using the button above.',
+        herKicker: 'Our Story Since 2003',
+        herHeading: 'Over 20 Years of Friendly Neighborhood Service on 2462 Way',
+        herDesc1: 'Since opening our doors in 2003, Supermarket Sultan Bin Saif has grown alongside families across Seeb. Neighbors know that whether it is early morning or late evening, almost every item they need is right here on the shelf.',
+        herDesc2: 'Our promise is simple: fair everyday prices, well-stocked aisles, ice-cold coolers, and respectful, fast service for every customer who walks in.',
+        pillar1Title: 'Almost Every Item Available',
+        pillar1Desc: 'Carefully stocked shelves covering groceries, cold drinks, snacks, and household basics.',
+        pillar2Title: 'Trusted Since 2003',
+        pillar2Desc: 'More than two decades serving generations of Seeb residents with consistency and care.',
+        pillar3Title: 'Fast, Friendly Checkout',
+        pillar3Desc: 'Quick stop-and-shop convenience right on 2462 Way with easy roadside access.',
+        pillar4Title: '5-Star Community Love',
+        pillar4Desc: 'Praised by Local Guides and regular neighbors for great service and availability.',
+        revKicker: 'Verified Neighborhood Feedback',
+        revHeading: 'Loved by Our Seeb Customers',
+        revScoreBadge: '5.0 Rating on Google',
+        locKicker: 'Visit Us in Seeb',
+        locHeading: 'Supermarket Sultan Bin Saif',
+        locSub: 'Conveniently located on 2462 Way in Seeb. Tap the address or button below to open turn-by-turn directions in Google Maps.',
+        locAddressLabel: 'Exact Google Maps Address',
+        locEmailLabel: 'Store Email',
+        locOpenMapsBtn: 'Open Google Maps',
+        locCopyBtn: 'Copy Address',
+        hoursTitle: 'Daily Store Hours',
+        hoursOpenBadge: 'Open Daily',
+        hoursDaysLabel: 'Every Day (All Week)',
+        hoursSameDaily: 'Same Hours Daily',
+        hoursMorningLabel: 'Morning Shift',
+        hoursMorningTime: '8:00 AM – 3:00 PM',
+        hoursEveningLabel: 'Evening Shift',
+        hoursEveningTime: '3:00 PM – 12:30 AM',
+        plusCodeLabel: 'Google Plus Code',
+        footerBrand: 'Supermarket Sultan Bin Saif • Coldstore (Est. 2003)',
+        footerNote: 'Serving the Seeb community with daily essentials since 2003.',
+        searchPlaceholder: 'Search items...',
+        inStockTag: 'Available in Store',
+        customTag: 'Custom Item',
+        removeBtn: 'Remove',
+        toastCopied: 'Address copied to clipboard!',
+        toastAdded: 'Product added to your coldstore catalog!',
+        toastRemoved: 'Custom item removed.'
+      },
+      ar: {
+        topBadge: 'نخدم ولاية السيب منذ عام ٢٠٠٣ • براد ومستلزمات يومية',
+        brandTitle: 'سوبر ماركت سلطان بن سيف',
+        brandSubtitle: 'براد ومواد غذائية • تأسس عام ٢٠٠٣',
+        navDepartments: 'الأقسام',
+        navCatalog: 'قائمة المنتجات',
+        navHeritage: 'منذ ٢٠٠٣',
+        navReviews: 'آراء العملاء',
+        navLocation: 'الموقع',
+        navMapBtn: 'افتح في الخرائط',
+        heroYearTag: 'منذ ٢٠٠٣',
+        heroBadgeText: 'سكة ٢٤٦٢، السيب • براد الحي الموثوق',
+        heroTitle: 'كل ما يحتاجه منزلك، طازج ومتوفر يومياً.',
+        heroDesc: 'لأكثر من عقدين في ولاية السيب، يُعد سوبر ماركت سلطان بن سيف وجهتكم اليومية حيث تتوفر معظم المواد الغذائية، والمشروبات الباردة، والألبان، والوجبات الخفيفة، ومستلزمات المنزل في متناول اليد.',
+        heroPrimaryBtn: 'Super market Sultan bin saif, M666+QFC, 2462 Way, Seeb',
+        heroSecondaryBtn: 'تصفح وأضف المنتجات',
+        statYearLabel: 'تأسس في السيب',
+        statYearsLabel: 'عاماً من العطاء',
+        statRatingLabel: 'تقييم مرشدي جوجل',
+        cardTopPill: 'براد ومواد غذائية',
+        storeCardEst: 'تأسس عام ٢٠٠٣ • السيب، سلطنة عُمان',
+        storeCardName: 'سوبر ماركت سلطان بن سيف',
+        storeCardAvailability: 'جميع الاحتياجات اليومية متوفرة',
+        highlight1: 'مشروبات باردة وعصائر ولبن وألبان طازجة يومياً',
+        highlight2: 'مواد تموينية متكاملة: أرز، بهارات، معلبات ومخبوزات',
+        highlight3: 'مستلزمات منزلية وعناية شخصية وبطاقات شحن سريعة',
+        cardDirectionBtn: 'احصل على الاتجاهات عبر خرائط جوجل',
+        deptKicker: 'كل شيء في متناول اليد',
+        deptHeading: 'أربعة أقسام متكاملة تحت سقف واحد',
+        deptSub: 'من خبز الصباح واللبن البارد إلى مستلزمات الطبخ والمنزل، نحرص على توفر كل ما تحتاجونه طوال اليوم.',
+        dept1Title: 'المشروبات الباردة والألبان',
+        dept1Desc: 'مياه باردة، عصائر، مشروبات غازية، حليب طازج، لبن، زبادي، أجبان ومثلجات محفوظة بأفضل تبريد.',
+        dept2Title: 'المواد التموينية والطبخ',
+        dept2Desc: 'أرز بسمتي، طحين، زيوت الطبخ، بهارات، معجون طماطم، بقوليات، شاي، قهوة ومعلبات متنوعة.',
+        dept3Title: 'المخبوزات والحلويات',
+        dept3Desc: 'خبز عربي يومي، توست، بسكويت، شوكولاتة، رقائق بطاطس، مكسرات ووجبات خفيفة.',
+        dept4Title: 'المنزل والعناية اليومية',
+        dept4Desc: 'منظفات، مناديل ورقية، صابون، معجون أسنان، بطاريات ومستلزمات المنزل الضرورية.',
+        catKicker: 'مخزون المتجر',
+        catHeading: 'المنتجات المتوفرة وقائمة الأصناف',
+        catSub: 'ابحث في المنتجات المتوفرة حسب القسم أو أضف أي منتج جديد متوفر في البراد مباشرة إلى القائمة أدناه.',
+        toggleAddBtn: 'إضافة منتج متوفر',
+        addFormTitle: 'إضافة منتج جديد إلى قائمة البراد',
+        addFormDesc: 'يتم الحفظ تلقائياً في متصفحك لتبقى قائمة منتجات المتجر جاهزة دائماً.',
+        labelNameEn: 'اسم المنتج (بالإنجليزي) *',
+        labelNameAr: 'اسم المنتج (بالعربي - اختياري)',
+        labelCategory: 'القسم',
+        submitProductBtn: 'حفظ المنتج',
+        filterAll: 'جميع المنتجات',
+        catCold: 'المشروبات والألبان',
+        catPantry: 'المواد التموينية',
+        catSnacks: 'المخبوزات والحلويات',
+        catHousehold: 'المنزل والعناية',
+        stockNote: '● يُحدّث يومياً في المتجر',
+        emptyTitle: 'لم يتم العثور على منتجات مطابقة',
+        emptyDesc: 'جرّب كلمة بحث أخرى أو أضف المنتج باستخدام الزر أعلاه.',
+        herKicker: 'قصتنا منذ ٢٠٠٣',
+        herHeading: 'أكثر من ٢٠ عاماً من الخدمة الطيبة في سكة ٢٤٦٢',
+        herDesc1: 'منذ افتتاح أبوابنا عام ٢٠٠٣، كبر سوبر ماركت سلطان بن سيف مع عائلات ولاية السيب. يعرف أهالي المنطقة أنه سواء في الصباح الباكر أو المساء، سيجدون معظم احتياجاتهم متوفرة على الرفوف.',
+        herDesc2: 'وعدنا بسيط: أسعار مناسبة، رفوف عامرة، ثلاجات باردة دائماً، وخدمة سريعة ومحترمة لكل زائر.',
+        pillar1Title: 'توفر معظم الأصناف',
+        pillar1Desc: 'رفوف منظمة تشمل المواد الغذائية والمشروبات الباردة والوجبات الخفيفة ومستلزمات المنزل.',
+        pillar2Title: 'ثقة منذ عام ٢٠٠٣',
+        pillar2Desc: 'أكثر من عقدين في خدمة أهالي السيب بكل أمانة واستمرارية.',
+        pillar3Title: 'تسوق سريع ومريح',
+        pillar3Desc: 'موقع سهل الوصول مباشرة على سكة ٢٤٦٢ لقضاء احتياجاتكم اليومية بسرعة.',
+        pillar4Title: 'تقييم ٥ نجوم من الأهالي',
+        pillar4Desc: 'إشادة واسعة من مرشدي جوجل وزبائن الحي بجودة الخدمة وتوفر جميع الأغراض.',
+        revKicker: 'آراء زبائننا في السيب',
+        revHeading: 'ثقة ومحبة أهالي المنطقة',
+        revScoreBadge: 'تقييم ٥.٠ على جوجل',
+        locKicker: 'زورونا في السيب',
+        locHeading: 'سوبر ماركت سلطان بن سيف',
+        locSub: 'نقع في سكة ٢٤٦٢ بولاية السيب. اضغط على العنوان أو الزر أدناه لفتح الاتجاهات مباشرة في خرائط جوجل.',
+        locAddressLabel: 'العنوان الدقيق على خرائط جوجل',
+        locEmailLabel: 'البريد الإلكتروني للمتجر',
+        locOpenMapsBtn: 'افتح خرائط جوجل',
+        locCopyBtn: 'نسخ العنوان',
+        hoursTitle: 'ساعات العمل اليومية',
+        hoursOpenBadge: 'مفتوح يومياً',
+        hoursDaysLabel: 'جميع أيام الأسبوع',
+        hoursSameDaily: 'نفس الأوقات يومياً',
+        hoursMorningLabel: 'الفترة الصباحية',
+        hoursMorningTime: '٨:٠٠ صباحاً – ٣:٠٠ عصراً',
+        hoursEveningLabel: 'الفترة المسائية',
+        hoursEveningTime: '٣:٠٠ عصراً – ١٢:٣٠ منتصف الليل',
+        plusCodeLabel: 'رمز جوجل بلس',
+        footerBrand: 'سوبر ماركت سلطان بن سيف • براد ومواد غذائية (تأسس ٢٠٠٣)',
+        footerNote: 'نخدم أهالي السيب بالاحتياجات اليومية منذ عام ٢٠٠٣.',
+        searchPlaceholder: 'ابحث عن منتج...',
+        inStockTag: 'متوفر في البراد',
+        customTag: 'مضاف يدوياً',
+        removeBtn: 'حذف',
+        toastCopied: 'تم نسخ العنوان بنجاح!',
+        toastAdded: 'تمت إضافة المنتج إلى القائمة!',
+        toastRemoved: 'تم حذف المنتج المضاف.'
+      }
+    };
+
+    // Default Stocked Coldstore Items
+    const DEFAULT_ITEMS = [
+      { id: 'def-1', en: 'Chilled Fresh Laban & Milk', ar: 'لبن وحليب طازج بارد', category: 'cold', emoji: '🥛', custom: false },
+      { id: 'def-2', en: 'Cold Bottled Water & Juices', ar: 'مياه باردة وعصائر متنوعة', category: 'cold', emoji: '🧃', custom: false },
+      { id: 'def-3', en: 'Soft Drinks & Energy Beverages', ar: 'مشروبات غازية وباردة', category: 'cold', emoji: '🥤', custom: false },
+      { id: 'def-4', en: 'Cheese, Butter & Fresh Yogurt', ar: 'أجبان وزبدة وزبادي طازج', category: 'cold', emoji: '🧀', custom: false },
+      { id: 'def-5', en: 'Basmati Rice & Cooking Flour', ar: 'أرز بسمتي وطحين فاخر', category: 'pantry', emoji: '🍚', custom: false },
+      { id: 'def-6', en: 'Cooking Oils, Ghee & Spices', ar: 'زيوت الطبخ والسمن والبهارات', category: 'pantry', emoji: '🫙', custom: false },
+      { id: 'def-7', en: 'Tea, Karak Mix & Arabic Coffee', ar: 'شاي وخلطة الكرك والقهوة', category: 'pantry', emoji: '☕', custom: false },
+      { id: 'def-8', en: 'Canned Beans, Tuna & Tomato Paste', ar: 'معلبات وتونة ومعجون طماطم', category: 'pantry', emoji: '🥫', custom: false },
+      { id: 'def-9', en: 'Daily Arabic Bread & Sliced Loaves', ar: 'خبز عربي طازج وتوست يومي', category: 'snacks', emoji: '🫓', custom: false },
+      { id: 'def-10', en: 'Chocolates, Biscuits & Chips', ar: 'شوكولاتة وبسكويت ورقائق بطاطس', category: 'snacks', emoji: '🍫', custom: false },
+      { id: 'def-11', en: 'Laundry Detergent & Dish Soap', ar: 'مساحيق غسيل وصابون صحون', category: 'household', emoji: '🧴', custom: false },
+      { id: 'def-12', en: 'Facial Tissues, Soap & Toothpaste', ar: 'مناديل ورقية وصابون ومعجون أسنان', category: 'household', emoji: '🧻', custom: false }
+    ];
+
+    const STORAGE_KEY = 'sultan_bin_saif_custom_items_v1';
+    let currentLang = 'en';
+    let activeCategory = 'all';
+    let searchQuery = '';
+
+    function loadCustomItems() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveCustomItems(items) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+      } catch (e) {
+        // Ignore storage quota errors
+      }
+    }
+
+    let customItems = loadCustomItems();
+
+    function showToast(message) {
+      const toast = document.getElementById('toastBanner');
+      if (!toast) return;
+      toast.textContent = message;
+      toast.classList.remove('hidden');
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2800);
+    }
+
+    function getCategoryLabel(cat) {
+      const dict = I18N[currentLang];
+      if (cat === 'cold') return dict.catCold;
+      if (cat === 'pantry') return dict.catPantry;
+      if (cat === 'snacks') return dict.catSnacks;
+      return dict.catHousehold;
+    }
+
+    function getCategoryEmoji(cat) {
+      if (cat === 'cold') return '🧊';
+      if (cat === 'pantry') return '🌾';
+      if (cat === 'snacks') return '🥐';
+      return '🧼';
+    }
+
+    // Bind 3D tilt & sheen to cards
+    function bindTiltCards() {
+      if (prefersReducedMotion) return;
+      document.querySelectorAll('.tilt-card').forEach((card) => {
+        if (card.dataset.tiltBound === '1') return;
+        card.dataset.tiltBound = '1';
+
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const rotateY = ((x / rect.width) - 0.5) * 6;
+          const rotateX = (0.5 - (y / rect.height)) * 6;
+          card.style.setProperty('--mx', `${x}px`);
+          card.style.setProperty('--my', `${y}px`);
+          card.style.transform = `perspective(900px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-2px)`;
+        });
+
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = '';
+        });
+      });
+    }
+
+    // Render Product Catalog
+    function renderCatalog() {
+      const grid = document.getElementById('catalogGrid');
+      const summary = document.getElementById('resultsSummary');
+      const emptyState = document.getElementById('emptyCatalogState');
+      if (!grid || !summary || !emptyState) return;
+
+      const dict = I18N[currentLang];
+      const allItems = [...customItems, ...DEFAULT_ITEMS];
+      const q = searchQuery.trim().toLowerCase();
+
+      const filtered = allItems.filter((item) => {
+        const matchesCat = activeCategory === 'all' || item.category === activeCategory;
+        const matchesQuery =
+          !q ||
+          item.en.toLowerCase().includes(q) ||
+          (item.ar && item.ar.toLowerCase().includes(q));
+        return matchesCat && matchesQuery;
+      });
+
+      summary.textContent =
+        currentLang === 'ar'
+          ? `عرض ${filtered.length} من أصل ${allItems.length} صنف متوفر`
+          : `Showing ${filtered.length} of ${allItems.length} stocked items`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      grid.innerHTML = filtered
+        .map((item, idx) => {
+          const primaryTitle = currentLang === 'ar' && item.ar ? item.ar : item.en;
+          const secondaryTitle = currentLang === 'ar' ? item.en : (item.ar || '');
+          const delay = Math.min(idx * 35, 280);
+
+          return `
+            <div style="animation-delay:${delay}ms" class="catalog-item-enter tilt-card bg-white rounded-3xl p-5 border border-cream-200 shadow-card flex flex-col justify-between">
+              <div class="card-sheen"></div>
+              <div class="relative z-10">
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="w-10 h-10 rounded-2xl bg-cream-100 flex items-center justify-center text-xl">${item.emoji || getCategoryEmoji(item.category)}</span>
+                  <span class="px-2.5 py-1 rounded-full text-xs font-bold ${item.custom ? 'bg-amberwarm-400/20 text-amberwarm-600' : 'bg-pine-700/10 text-pine-700'}">
+                    ${item.custom ? dict.customTag : getCategoryLabel(item.category)}
+                  </span>
+                </div>
+                <h3 class="font-bold text-slateink-900 text-base leading-snug">${primaryTitle}</h3>
+                ${secondaryTitle ? `<p class="text-xs text-slateink-700 mt-1">${secondaryTitle}</p>` : ''}
+              </div>
+
+              <div class="relative z-10 mt-4 pt-3 border-t border-cream-200/80 flex items-center justify-between text-xs">
+                <span class="inline-flex items-center gap-1.5 font-semibold text-pine-700">
+                  <span class="w-2 h-2 rounded-full bg-pine-600"></span>
+                  ${dict.inStockTag}
+                </span>
+                ${
+                  item.custom
+                    ? `<button type="button" onclick="removeCustomItem('${item.id}')" class="text-amberwarm-600 hover:underline font-bold">${dict.removeBtn}</button>`
+                    : ''
+                }
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+
+      bindTiltCards();
+    }
+
+    function removeCustomItem(id) {
+      customItems = customItems.filter((item) => item.id !== id);
+      saveCustomItems(customItems);
+      renderCatalog();
+      showToast(I18N[currentLang].toastRemoved);
+    }
+
+    // Apply English or Arabic across the entire page
+    function setLanguage(lang) {
+      currentLang = lang === 'ar' ? 'ar' : 'en';
+      const dict = I18N[currentLang];
+
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+
+      // Update toggle pill active states
+      const btnEn = document.getElementById('langBtnEn');
+      const btnAr = document.getElementById('langBtnAr');
+      if (btnEn && btnAr) {
+        if (currentLang === 'ar') {
+          btnAr.className = 'arabic-text px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all bg-pine-700 text-white shadow-sm';
+          btnEn.className = 'px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all text-slateink-700 hover:text-pine-700';
+        } else {
+          btnEn.className = 'px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all bg-pine-700 text-white shadow-sm';
+          btnAr.className = 'arabic-text px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all text-slateink-700 hover:text-pine-700';
+        }
+      }
+
+      // Translate all [data-i18n] nodes
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) {
+          el.textContent = dict[key];
+        }
+      });
+
+      const searchInput = document.getElementById('catalogSearchInput');
+      if (searchInput) {
+        searchInput.placeholder = dict.searchPlaceholder;
+      }
+
+      renderCatalog();
+    }
+
+    // Initialize interactive listeners & scroll animations
+    window.addEventListener('DOMContentLoaded', () => {
+      renderCatalog();
+      bindTiltCards();
+
+      // Mobile Menu Toggle
+      const mobileBtn = document.getElementById('mobileMenuBtn');
+      const mobileDrawer = document.getElementById('mobileMenuDrawer');
+      if (mobileBtn && mobileDrawer) {
+        mobileBtn.addEventListener('click', () => {
+          mobileDrawer.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+          link.addEventListener('click', () => mobileDrawer.classList.add('hidden'));
+        });
+      }
+
+      // Add Product Form Toggle & Submit
+      const toggleAddBtn = document.getElementById('toggleAddFormBtn');
+      const closeAddBtn = document.getElementById('closeAddFormBtn');
+      const addPanel = document.getElementById('addProductPanel');
+      const addForm = document.getElementById('addProductForm');
+
+      if (toggleAddBtn && addPanel) {
+        toggleAddBtn.addEventListener('click', () => {
+          addPanel.classList.toggle('hidden');
+        });
+      }
+      if (closeAddBtn && addPanel) {
+        closeAddBtn.addEventListener('click', () => {
+          addPanel.classList.add('hidden');
+        });
+      }
+      if (addForm) {
+        addForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const nameEnInput = document.getElementById('prodNameEn');
+          const nameArInput = document.getElementById('prodNameAr');
+          const catSelect = document.getElementById('prodCategory');
+
+          const enVal = nameEnInput.value.trim();
+          const arVal = nameArInput.value.trim();
+          const catVal = catSelect.value;
+
+          if (!enVal) return;
+
+          customItems.unshift({
+            id: 'cust-' + Date.now(),
+            en: enVal,
+            ar: arVal,
+            category: catVal,
+            emoji: getCategoryEmoji(catVal),
+            custom: true
+          });
+
+          saveCustomItems(customItems);
+          addForm.reset();
+          addPanel.classList.add('hidden');
+          renderCatalog();
+          showToast(I18N[currentLang].toastAdded);
+        });
+      }
+
+      // Category Filter Pills
+      document.querySelectorAll('.cat-pill').forEach((pill) => {
+        pill.addEventListener('click', () => {
+          activeCategory = pill.getAttribute('data-category') || 'all';
+          document.querySelectorAll('.cat-pill').forEach((p) => {
+            p.className = 'cat-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-cream-100 text-slateink-700 hover:bg-cream-200 transition-all';
+          });
+          pill.className = 'cat-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-pine-700 text-white transition-all';
+          renderCatalog();
+        });
+      });
+
+      // Live Search Input
+      const searchInput = document.getElementById('catalogSearchInput');
+      if (searchInput) {
+        searchInput.addEventListener('input', (e) => {
+          searchQuery = e.target.value;
+          renderCatalog();
+        });
+      }
+
+      // Copy Address Button
+      const copyBtn = document.getElementById('copyAddressBtn');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', () => {
+          const textToCopy = 'Super market Sultan bin saif, M666+QFC, 2462 Way, Seeb';
+          const temp = document.createElement('textarea');
+          temp.value = textToCopy;
+          document.body.appendChild(temp);
+          temp.select();
+          document.execCommand('copy');
+          document.body.removeChild(temp);
+          showToast(I18N[currentLang].toastCopied);
+        });
+      }
+
+      // Scroll Progress Bar
+      const progressBar = document.getElementById('scrollProgressBar');
+      window.addEventListener(
+        'scroll',
+        () => {
+          if (!progressBar) return;
+          const scrollTop = window.scrollY || document.documentElement.scrollTop;
+          const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+          const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+          progressBar.style.width = `${pct}%`;
+        },
+        { passive: true }
+      );
+
+      // Scroll Reveal Observer
+      const revealEls = document.querySelectorAll('.reveal-on-scroll');
+      if ('IntersectionObserver' in window && !prefersReducedMotion) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12 }
+        );
+        revealEls.forEach((el) => observer.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add('is-visible'));
+      }
+
+      // Count-Up Animation for Hero Metrics
+      if (!prefersReducedMotion) {
+        document.querySelectorAll('.count-up').forEach((el) => {
+          const target = parseInt(el.getAttribute('data-target') || '0', 10);
+          const suffix = el.getAttribute('data-suffix') || '';
+          const startVal = target > 100 ? target - 25 : 0;
+          const duration = 900;
+          const startTime = performance.now();
+
+          function tick(now) {
+            const elapsed = now - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            const current = Math.round(startVal + (target - startVal) * eased);
+            el.textContent = `${current}${suffix}`;
+            if (progress < 1) requestAnimationFrame(tick);
+          }
+          requestAnimationFrame(tick);
+        });
+      }
+    });
+  </script>
+</body>
+</html>
